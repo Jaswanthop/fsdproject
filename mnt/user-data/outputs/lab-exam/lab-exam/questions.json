@@ -1,0 +1,130 @@
+[
+  {
+    "id": "q1",
+    "title": "Sum of Two Numbers",
+    "description": "Write a program that reads two integers from standard input and prints their sum.\n\nYour program should read exactly two space-separated integers on a single line and output their sum followed by a newline.",
+    "difficulty": "Easy",
+    "sampleInput": "3 5",
+    "sampleOutput": "8",
+    "explanation": "3 + 5 = 8",
+    "hiddenTestCases": [
+      { "input": "10 20",    "output": "30" },
+      { "input": "-5 5",     "output": "0" },
+      { "input": "100 200",  "output": "300" },
+      { "input": "0 0",      "output": "0" },
+      { "input": "-3 -7",    "output": "-10" }
+    ]
+  },
+  {
+    "id": "q2",
+    "title": "Factorial",
+    "description": "Write a program that reads a non-negative integer N and prints its factorial.\n\nRecall that 0! = 1 and N! = N x (N-1) x ... x 1 for N >= 1.",
+    "difficulty": "Easy",
+    "sampleInput": "5",
+    "sampleOutput": "120",
+    "explanation": "5! = 5 x 4 x 3 x 2 x 1 = 120",
+    "hiddenTestCases": [
+      { "input": "0",  "output": "1" },
+      { "input": "1",  "output": "1" },
+      { "input": "6",  "output": "720" },
+      { "input": "10", "output": "3628800" },
+      { "input": "3",  "output": "6" }
+    ]
+  },
+  {
+    "id": "q3",
+    "title": "Reverse a String",
+    "description": "Write a program that reads a string and prints it reversed.\n\nThe input is a single line containing a string (no spaces). Output the reversed string on a single line.",
+    "difficulty": "Easy",
+    "sampleInput": "hello",
+    "sampleOutput": "olleh",
+    "explanation": "Reversing 'hello' gives 'olleh'",
+    "hiddenTestCases": [
+      { "input": "world",   "output": "dlrow" },
+      { "input": "abcde",   "output": "edcba" },
+      { "input": "racecar", "output": "racecar" },
+      { "input": "python",  "output": "nohtyp" },
+      { "input": "a",       "output": "a" }
+    ]
+  },
+  {
+    "id": "q4",
+    "title": "Check Prime Number",
+    "description": "Write a program that reads a positive integer N and prints YES if it is a prime number, or NO otherwise.\n\nA prime number is a number greater than 1 that has no divisors other than 1 and itself.",
+    "difficulty": "Medium",
+    "sampleInput": "7",
+    "sampleOutput": "YES",
+    "explanation": "7 is prime — divisible only by 1 and 7.",
+    "hiddenTestCases": [
+      { "input": "2",   "output": "YES" },
+      { "input": "4",   "output": "NO" },
+      { "input": "13",  "output": "YES" },
+      { "input": "1",   "output": "NO" },
+      { "input": "100", "output": "NO" }
+    ]
+  },
+  {
+    "id": "q5",
+    "title": "Fibonacci Series",
+    "description": "Write a program that reads an integer N (1 <= N <= 20) and prints the first N numbers of the Fibonacci sequence separated by spaces.\n\nThe Fibonacci sequence starts with 1 1 and each subsequent number is the sum of the two preceding ones.",
+    "difficulty": "Medium",
+    "sampleInput": "6",
+    "sampleOutput": "1 1 2 3 5 8",
+    "explanation": "The first 6 Fibonacci numbers: 1 1 2 3 5 8",
+    "hiddenTestCases": [
+      { "input": "1",  "output": "1" },
+      { "input": "2",  "output": "1 1" },
+      { "input": "5",  "output": "1 1 2 3 5" },
+      { "input": "10", "output": "1 1 2 3 5 8 13 21 34 55" },
+      { "input": "3",  "output": "1 1 2" }
+    ]
+  },
+  {
+    "id": "q6",
+    "title": "Count Vowels",
+    "description": "Write a program that reads a string (possibly with spaces) and prints the number of vowels (a, e, i, o, u) in it. The check should be case-insensitive.\n\nInput is a single line string. Output a single integer.",
+    "difficulty": "Easy",
+    "sampleInput": "Hello World",
+    "sampleOutput": "3",
+    "explanation": "Vowels in 'Hello World': e, o, o = 3 vowels",
+    "hiddenTestCases": [
+      { "input": "Programming",    "output": "3" },
+      { "input": "AEIOU",          "output": "5" },
+      { "input": "bcdfg",          "output": "0" },
+      { "input": "Beautiful Day",  "output": "6" },
+      { "input": "a",              "output": "1" }
+    ]
+  },
+  {
+    "id": "q7",
+    "title": "Maximum of Array",
+    "description": "Write a program that reads N integers and prints the maximum value.\n\nFirst line: an integer N (number of elements).\nSecond line: N space-separated integers.\nOutput: the maximum integer.",
+    "difficulty": "Easy",
+    "sampleInput": "5\n3 1 4 1 5",
+    "sampleOutput": "5",
+    "explanation": "Among [3,1,4,1,5], the maximum is 5.",
+    "hiddenTestCases": [
+      { "input": "3\n10 20 15",     "output": "20" },
+      { "input": "1\n42",           "output": "42" },
+      { "input": "4\n-1 -2 -3 -4", "output": "-1" },
+      { "input": "5\n5 5 5 5 5",   "output": "5" },
+      { "input": "6\n0 1 2 3 4 5", "output": "5" }
+    ]
+  },
+  {
+    "id": "q8",
+    "title": "Palindrome Check",
+    "description": "Write a program that reads a string and checks if it is a palindrome. Print YES if it is a palindrome, NO otherwise.\n\nA palindrome reads the same forwards and backwards. The check is case-sensitive.",
+    "difficulty": "Easy",
+    "sampleInput": "madam",
+    "sampleOutput": "YES",
+    "explanation": "'madam' reversed is 'madam' — it is a palindrome.",
+    "hiddenTestCases": [
+      { "input": "racecar", "output": "YES" },
+      { "input": "hello",   "output": "NO" },
+      { "input": "level",   "output": "YES" },
+      { "input": "abcba",   "output": "YES" },
+      { "input": "Madam",   "output": "NO" }
+    ]
+  }
+]

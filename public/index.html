@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Exam System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── Header ─────────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">LAB EXAM</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <div class="header-right" id="headerMeta" style="display:none;">
+      <span class="header-student" id="topbarStudentId"></span>
+      <div class="timer-wrap">
+        <span class="timer-icon">⏱</span>
+        <span class="timer" id="timerDisplay">30:00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Login Screen ────────────────────────────────────────────────────── -->
+  <section class="screen active" id="loginScreen">
+    <div class="login-card">
+      <div class="login-icon">⌨</div>
+      <h1 class="login-title">Programming Lab Exam</h1>
+      <p class="login-subtitle">Enter your Student ID to receive your question</p>
+
+      <div class="field-group">
+        <label class="field-label" for="studentIdInput">STUDENT ID</label>
+        <input
+          type="text"
+          id="studentIdInput"
+          class="field-input"
+          placeholder="e.g. CS2024001"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <div id="loginError" class="error-msg" style="display:none;"></div>
+
+      <button class="btn btn-primary btn-full" id="startBtn">
+        <span class="btn-text">Start Exam →</span>
+        <span class="btn-loader hidden">...</span>
+      </button>
+
+      <p class="login-note">
+        ⚠ Once started, a question is permanently assigned to your ID.<br>
+        The exam duration is <strong>30 minutes</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── Exam Screen ──────────────────────────────────────────────────────── -->
+  <section class="screen hidden" id="examScreen">
+    <div class="exam-layout">
+
+      <!-- Left: Question Panel -->
+      <aside class="question-panel">
+        <div class="panel-header">
+          <span class="panel-tag">QUESTION</span>
+          <span class="question-id" id="questionBadge"></span>
+          <span id="difficultyBadge"></span>
+        </div>
+
+        <h2 class="question-title" id="questionTitle"></h2>
+        <div class="question-desc" id="questionDesc"></div>
+        <div class="question-explanation hidden" id="explanationBlock">
+          <div class="io-label">EXPLANATION</div>
+          <div id="questionExplanation"></div>
+        </div>
+
+        <div class="io-block">
+          <div class="io-section">
+            <div class="io-label">SAMPLE INPUT</div>
+            <pre class="io-code" id="sampleInput"></pre>
+          </div>
+          <div class="io-section">
+            <div class="io-label">SAMPLE OUTPUT</div>
+            <pre class="io-code" id="sampleOutput"></pre>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Right: Editor Panel -->
+      <main class="editor-panel">
+        <div class="editor-toolbar">
+          <!-- Language selector -->
+          <div class="toolbar-group">
+            <label class="field-label" for="languageSelect">LANGUAGE</label>
+            <select id="languageSelect" class="lang-select">
+              <option value="c">C (GCC)</option>
+              <option value="cpp">C++ (GCC)</option>
+              <option value="java">Java</option>
+              <option value="python" selected>Python 3</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Code editor -->
+        <div class="code-editor-wrap">
+          <div class="editor-gutter" id="editorGutter"></div>
+          <textarea
+            id="codeEditor"
+            class="code-editor"
+            spellcheck="false"
+            autocorrect="off"
+            autocapitalize="off"
+            placeholder="// Write your solution here..."
+          ></textarea>
+        </div>
+
+
+        <!-- Action buttons -->
+        <div class="action-bar">
+          <div class="action-left">
+            <button class="btn btn-secondary" id="runBtn">
+              ▶ Run Code
+            </button>
+          </div>
+          <div class="action-right">
+            <button class="btn btn-primary" id="submitBtn">
+              ✓ Submit Solution
+            </button>
+          </div>
+        </div>
+
+        <!-- Output panel -->
+        <div class="output-panel hidden" id="outputPanel">
+          <div class="output-header">
+            <span class="io-label">OUTPUT</span>
+            <button class="close-btn" id="clearOutputBtn">✕</button>
+          </div>
+          <div class="output-body" id="outputBody">
+            <div id="verdictBadge" class="hidden"></div>
+            <div id="runResult" class="hidden">
+              <div>Output</div>
+              <pre id="runStdout"></pre>
+              <div id="runExpectedWrap" class="hidden">
+                <div class="io-label">Expected Output</div>
+                <pre id="runExpected"></pre>
+              </div>
+              <div id="runErrorWrap" class="hidden">
+                <div class="io-label">Error Output</div>
+                <pre id="runError"></pre>
+              </div>
+            </div>
+            <div id="submitResult" class="hidden">
+              <div id="submitSummary"></div>
+              <div id="testCaseList"></div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </section>
+
+  <!-- ─── Submitted Screen ────────────────────────────────────────────────────── -->
+  <section class="screen hidden" id="submittedScreen">
+    <div class="result-card">
+      <div class="result-icon" id="submittedIcon"></div>
+      <h2 class="result-verdict" id="submittedTitle"></h2>
+      <p class="result-score" id="submittedScore"></p>
+      <div class="result-details" id="submittedDesc"></div>
+      <div class="result-actions">
+        <button class="btn btn-secondary" id="goBackBtn">← Edit Code</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Loading Overlay ──────────────────────────────────────────────────── -->
+  <div class="loading-overlay hidden" id="loadingIndicator">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-msg" id="loadingText">Executing code...</p>
+      <p class="loading-sub">Connecting to execution engine</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

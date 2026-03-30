@@ -12,7 +12,7 @@
  */
 
 // ─── Constants ────────────────────────────────────────────────
-const API       = "http://localhost:3000/api";
+const API       = "/api";
 const EXAM_MINS = 30;       // Exam duration in minutes
 
 // Boilerplate starter code for each language

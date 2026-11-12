@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MaterialApp(home: Login()));
+
+class Login extends StatelessWidget {
+  final u = TextEditingController();
+  final p = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text('Login')),
+    body: Padding(
+      padding: EdgeInsets.all(20),
+      child: Column(children: [
+        TextField(controller: u, decoration: InputDecoration(labelText: 'Username')),
+        TextField(controller: p, decoration: InputDecoration(labelText: 'Password')),
+        ElevatedButton(
+          onPressed: () => Navigator.push(context,
+            MaterialPageRoute(builder: (_) => Expense())),
+          child: Text('Login'),
+        )
+      ]),
+    ),
+  );
+}
+
+class Expense extends StatefulWidget {
+  @override
+  State<Expense> createState() => _ExpenseState();
+}
+
+class _ExpenseState extends State<Expense> {
+  final form = GlobalKey<FormState>();
+  final amount = TextEditingController();
+  final desc = TextEditingController();
+
+  String? category;
+  List<Map<String, dynamic>> expenses = [];
+
+  double get total => expenses.fold(0, (s, e) => s + e['amount']);
+
+  void addExpense() {
+    if (form.currentState!.validate()) {
+      setState(() {
+        expenses.add({
+          'category': category!,
+          'amount': double.parse(amount.text),
+          'desc': desc.text
+        });
+        amount.clear();
+        desc.clear();
+        category = null;
+      });
+      form.currentState!.reset();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text('Expense Tracker')),
+    body: Padding(
+      padding: EdgeInsets.all(15),
+      child: Column(children: [
+        Form(
+          key: form,
+          child: Column(children: [
+            DropdownButtonFormField<String>(
+              decoration: InputDecoration(labelText: 'Category'),
+              items: ['Food', 'Travel', 'Shopping', 'Other']
+                .map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
+              onChanged: (v) => category = v,
+              validator: (v) => v == null ? 'Select category' : null,
+            ),
+            TextFormField(
+              controller: amount,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(labelText: 'Amount'),
+              validator: (v) {
+                double? n = double.tryParse(v ?? '');
+                return n == null || n <= 0 ? 'Enter valid amount' : null;
+              },
+            ),
+            TextFormField(
+              controller: desc,
+              decoration: InputDecoration(labelText: 'Description'),
+              validator: (v) => v!.isEmpty ? 'Enter description' : null,
+            ),
+            ElevatedButton(onPressed: addExpense, child: Text('Add Expense')),
+          ]),
+        ),
+        Text('Total: ₹${total.toStringAsFixed(2)}',
+          style: TextStyle(fontSize: 20)),
+        Expanded(
+          child: ListView.builder(
+            itemCount: expenses.length,
+            itemBuilder: (context, i) => ListTile(
+              title: Text(expenses[i]['category']),
+              subtitle: Text('${expenses[i]['desc']} - ₹${expenses[i]['amount']}'),
+              trailing: IconButton(
+                icon: Icon(Icons.delete),
+                onPressed: () => setState(() => expenses.removeAt(i)),
+              ),
+            ),
+          ),
+        )
+      ]),
+    ),
+  );
+}
